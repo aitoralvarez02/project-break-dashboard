@@ -1,0 +1,52 @@
+/* 1. El ancho incluye padding y borde */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Quita márgenes y rellenos por defecto */
+*:not(dialog) {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* 3. Más espacio entre líneas */
+  line-height: 1.5;
+  /* 4. Texto más suave en pantalla */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 5. Imágenes y medios no se salen del contenedor */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 6. Los formularios heredan la fuente */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 7. Las palabras largas no se salen del contenedor */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Mejor reparto del texto en líneas */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* 9. Listas sin viñetas */
+ul, ol {
+  list-style: none;
+}
+
+/* 10. Enlaces sin subrayado y con el color del texto */
+a {
+  text-decoration: none;
+  color: inherit;
+}

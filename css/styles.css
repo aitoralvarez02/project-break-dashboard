@@ -1,0 +1,94 @@
+/* Importamos la fuente Roboto */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap");
+
+/* Definición de variables globales */
+:root{
+    --color-fondo: #0f0e0c; 
+    --color-texto: #f5efe6; 
+    --color-texto-suave: #a39e93; 
+    --color-principal: #f59e0b; 
+    --color-secundario: #ea580c;
+    --degradado: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
+    --fuente-principal: "Roboto", sans-serif;
+    --tamaño-hora: 4rem;
+    --radio: 16px;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    color: var(--color-texto);
+
+    /* Pantalla completa (vh = 1% del alto de la ventana) */
+    min-height: 100vh;
+
+    /* Degradado en círculo que sale del centro */
+    background: radial-gradient(circle at center, #2a1f14, var(--color-fondo));
+    
+    /* El fondo queda pegado a la ventana (al hacer scroll, el contenido se mueve pero el fondo no) */
+    background-attachment: fixed;
+}
+
+/* Contenido principal en columna y centrado */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 3rem 1rem;
+}
+
+/* Tarjeta utilizada en todos los widgets */
+.tarjeta {
+    width: 100%;
+    max-width: 32rem;
+    padding: 2rem;
+    background-color: rgba(26, 24, 20, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 239, 230, 0.1);
+    border-radius: var(--radio);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Reloj: hora, fecha y frase en columna y centrados */
+.reloj {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.reloj-hora {
+    /* Tamaño y forma, la última propiedad hace que todas las cifras midan lo mismo */
+    font-size: var(--tamaño-hora);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+
+    /* Texto con degradado: las propiedades 2 y 3 recortan el fondo con la forma de las letras, la propiedad 4 hace transparente su relleno */
+    background: var(--degradado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.reloj-fecha {
+    color: var(--color-texto-suave);
+    font-size: 1.3rem;
+}
+
+.reloj-frase {
+    font-style: italic;
+    font-size: 1.1rem;
+    max-width: 24rem;
+}
+
+/* Línea decorativa encima de la frase del reloj */
+.reloj-frase::before{
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 1rem auto;
+    background: var(--degradado);
+}
