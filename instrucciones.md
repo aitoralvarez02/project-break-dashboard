@@ -74,7 +74,7 @@ Crea una página que tendrá lo siguiente:
 - Símbolos "!@#$%^&*()-_=+"
 
 ### PISTAS Y CONSEJOS
-- Guarda cada uno de los datos (mayúsculas, minúsculas, símbolos y núemeros) en una variable para poder recorrerlos.
+- Guarda cada uno de los datos (mayúsculas, minúsculas, símbolos y números) en una variable para poder recorrerlos.
 - Usa bucles y condicionales
 
 ## Listado de links:

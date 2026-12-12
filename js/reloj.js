@@ -1,4 +1,4 @@
-// Elemento del HTML donde se pinta la fecha, la hora y la frase
+// Elementos del HTML donde se pinta la fecha, la hora y la frase
 const relojHora = document.querySelector(".reloj-hora");
 const relojFecha = document.querySelector(".reloj-fecha");
 const relojFrase = document.querySelector(".reloj-frase");
