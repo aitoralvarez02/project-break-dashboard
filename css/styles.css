@@ -26,6 +26,12 @@ body {
     
     /* El fondo queda pegado a la ventana (al hacer scroll, el contenido se mueve pero el fondo no) */
     background-attachment: fixed;
+
+    /* Ajustes de imágenes de fondo: cubriendo toda la pantalla, centradas y sin repetirse */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--color-fondo);
 }
 
 /* Contenido principal en columna y centrado */
