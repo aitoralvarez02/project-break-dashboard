@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap");
 
 /* Definición de variables globales */
-:root{
+:root {
     --color-fondo: #0f0e0c; 
     --color-texto: #f5efe6; 
     --color-texto-suave: #a39e93; 
@@ -53,6 +53,36 @@ main {
     border: 1px solid rgba(245, 239, 230, 0.1);
     border-radius: var(--radio);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+
+    /* Efecto al entrar y salir en cualquier tarjeta */
+    transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s, background-color 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto al entrar y salir en cualquier tarjeta */
+.tarjeta:hover, .tarjeta:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.15);
+    background-color: rgba(26, 24, 20, 0.7);
+}
+
+/* Línea en el borde superior al entrar en cualquier tarjeta */
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--degradado);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+}
+
+.tarjeta:hover::before, .tarjeta:focus-within::before {
+    transform: scaleX(1);
 }
 
 /* Reloj: hora, fecha y frase en columna y centrados */
@@ -81,20 +111,100 @@ main {
 .reloj-fecha {
     color: var(--color-texto-suave);
     font-size: 1.3rem;
+    font-weight: 700;
 }
 
 .reloj-frase {
+    width: 100%;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(245, 239, 230, 0.1);
     font-style: italic;
     font-size: 1.1rem;
-    max-width: 24rem;
 }
 
-/* Línea decorativa encima de la frase del reloj */
-.reloj-frase::before{
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 2px;
-    margin: 1rem auto;
+/* Contraseña: controles, título y resultado en columna */
+.contraseña {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Fila de controles: flexbox con salto de línea  */
+.contraseña-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Label en su propia fila, input y botón debajo */
+.contraseña-controles label {
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-texto-suave);
+}
+
+/* Formato del input */
+.contraseña-controles input {
+    width: 5rem;
+    padding: 0.5rem;
+    color: var(--color-texto);
+    background-color: rgba(245, 239, 230, 0.08);
+    border: 1px solid rgba(245, 239, 230, 0.2);
+    border-radius: 6px;
+    color-scheme: dark;
+}
+
+/* Formato del botón */
+.contraseña-boton {
+    padding: 0.5rem 1rem;
+    color: var(--color-fondo);
+    font-weight: 700;
     background: var(--degradado);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Formato del título */
+.contraseña-titulo {
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-texto-suave);
+}
+
+/* Contraseña en una caja personalizada */
+.contraseña-resultado {
+    padding: 0.5rem 0.75rem;
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--color-principal);
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(245, 239, 230, 0.1);
+    border-radius: 6px;
+}
+
+/* Sin contraseña, la caja no se muestra */
+.contraseña-resultado:empty {
+    display: none;
+}
+
+/* Incorporamos hover al botón de generar contraseña */
+.contraseña-boton:hover {
+    opacity: 0.85;
+}
+
+/* Incorporamos hover al input */
+.contraseña-controles input:hover {
+    border-color: var(--color-principal);
+}
+
+/* Eliminamos contorno del input cuando está activo, solo mantiene el borde ámbar del hover */
+.contraseña-controles input:focus {
+    outline: none;
 }
