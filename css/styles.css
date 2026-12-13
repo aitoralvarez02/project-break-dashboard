@@ -147,7 +147,7 @@ main {
 }
 
 /* Formato del input */
-.contraseña-controles input {
+.contraseña-controles input, .links-controles input {
     width: 5rem;
     padding: 0.5rem;
     color: var(--color-texto);
@@ -158,7 +158,7 @@ main {
 }
 
 /* Formato del botón */
-.contraseña-boton {
+.contraseña-boton, .links-boton {
     padding: 0.5rem 1rem;
     color: var(--color-fondo);
     font-weight: 700;
@@ -194,17 +194,120 @@ main {
     display: none;
 }
 
-/* Incorporamos hover al botón de generar contraseña */
-.contraseña-boton:hover {
+/* Hover de los botones de contraseña y links */
+.contraseña-boton:hover, .links-boton:hover {
     opacity: 0.85;
 }
 
 /* Incorporamos hover al input */
-.contraseña-controles input:hover {
+.contraseña-controles input:hover, .links-controles input:hover {
     border-color: var(--color-principal);
 }
 
 /* Eliminamos contorno del input cuando está activo, solo mantiene el borde ámbar del hover */
-.contraseña-controles input:focus {
+.contraseña-controles input:focus, .links-controles input:focus {
     outline: none;
+}
+
+/* Oculta labels del formulario de links (el lector de pantalla los sigue leyendo) */
+.oculto-visual {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Formato del bloque de links */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Formato de los controles de links */
+.links-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Inputs de links a todo el ancho */
+.links-controles input {
+    width: 100%;
+}
+
+/* Color del texto de ejemplo */
+.links-controles input::placeholder {
+    color: var(--color-texto-suave);
+}
+
+/* Lista de links: cajas en fila que bajan de línea, separadas del formulario por una línea */
+.links-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(245, 239, 230, 0.1);
+
+    /* Altura máxima de la caja y barra de scroll */
+    max-height: 20rem;
+    overflow-y: auto;
+    padding-right: 0.75rem;
+    scrollbar-color: var(--color-principal) transparent;
+}
+
+/* Sin links, la lista y su línea no se muestran */
+.links-lista:empty {
+    display: none;
+}
+
+/* Cada link: caja del ancho del título */
+.links-elemento {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(245, 239, 230, 0.1);
+    border-radius: 6px;
+}
+
+/* Borde ámbar al pasar el ratón por la caja */
+.links-elemento:hover {
+    border-color: var(--color-principal);
+}
+
+/* Título del link */
+.links-enlace {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-texto);
+    overflow-wrap: anywhere;
+}
+
+/* Botón eliminar: X en la esquina superior derecha de la caja */
+.links-eliminar {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.55rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-texto-suave);
+    background-color: #1a1814;
+    border: 1px solid rgba(245, 239, 230, 0.25);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.links-eliminar:hover {
+    color: white;
+    background-color: #e5484d;
+    border-color: #e5484d;
 }

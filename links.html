@@ -20,9 +20,17 @@
     <!-- Contenido principal del listado de links -->
     <main>
         <h1>Listado de links</h1>
-
-        <section>
-
+        <!-- Formulario para añadir un link -->
+        <section class="links tarjeta">
+            <div class="links-controles">
+                <label for="links-titulo" class="oculto-visual">Título del link</label>
+                <input type="text" id="links-titulo" placeholder="Nombre de tu enlace" maxlength="50">
+                <label for="links-url" class="oculto-visual">URL del link</label>
+                <input type="url" id="links-url" placeholder="Pega aquí la URL">
+                <button type="button" class="links-boton">Añadir enlace</button>
+            </div>
+            <!-- Links añadidos desde js/links.js -->
+            <ul class="links-lista"></ul>
         </section>
     </main>
 
@@ -33,5 +41,6 @@
     <!-- Archivos JS de scripts -->
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/fondo.js"></script>
+    <script type="module" src="./js/links.js"></script>
 </body>
 </html>
