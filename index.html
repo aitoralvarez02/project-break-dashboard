@@ -17,37 +17,89 @@
 
     </header>
 
-    <!-- Contenido principal, las 4 partes del dashboard -->
-    <main>
-        <h1>Dashboard</h1>
+        <!-- Contenido principal, las 4 partes del dashboard -->
+    <main class="panel">
+        <h1 class="oculto-visual">Dashboard</h1>
 
-        <!-- Reloj -->
-        <section>
-            <h2>Reloj digital 24h</h2>
-        </section>
+        <!-- Fila 1: reloj y tiempo -->
+        <div class="panel-fila">
+            <!-- Reloj -->
+            <section class="reloj tarjeta">
+                <div class="panel-cabecera">
+                    <h2 class="panel-titulo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Reloj</h2>
+                    <a class="panel-abrir" href="./reloj.html" aria-label="Abrir el reloj">Abrir →</a>
+                </div>
+                <p class="reloj-hora"></p>
+                <p class="reloj-fecha"></p>
+                <p class="reloj-frase"></p>
+            </section>
 
-        <!-- Contraseñas -->
-        <section>
-            <h2>Generador de contraseñas seguras</h2>
-        </section>
+            <!-- Estación -->
+            <section class="tiempo tarjeta">
+                <div class="panel-cabecera">
+                    <h2 class="panel-titulo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z"></path></svg>Tiempo</h2>
+                    <a class="panel-abrir" href="./tiempo.html" aria-label="Abrir el tiempo">Abrir →</a>
+                </div>
+                <div class="tiempo-controles">
+                    <label for="tiempo-clave" class="oculto-visual">Introduce tu API Key</label>
+                    <input type="password" id="tiempo-clave" placeholder="Introduce tu clave de WeatherAPI">
+                    <button type="button" class="tiempo-boton">Guardar clave</button>
+                </div>
+                <div class="tiempo-actual"></div>
+                <ul class="tiempo-horas"></ul>
+            </section>
+        </div>
 
-        <!-- Links -->
-        <section>
-            <h2>Listado de links</h2>
-        </section>
+        <!-- Fila 2: contraseñas y enlaces -->
+        <div class="panel-fila">
+            <!-- Contraseñas -->
+            <section class="contraseña tarjeta">
+                <div class="panel-cabecera">
+                    <h2 class="panel-titulo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg>Contraseñas</h2>
+                    <a class="panel-abrir" href="./password.html" aria-label="Abrir el generador de contraseñas">Abrir →</a>
+                </div>
+                <div class="contraseña-controles">
+                    <label for="contraseña-longitud">Longitud, entre 12 y 50 caracteres</label>
+                    <input type="number" id="contraseña-longitud" min="12" max="50" value="15">
+                    <button type="button" class="contraseña-boton">Generar contraseña</button>
+                </div>
+                <h2 class="contraseña-titulo" hidden>Contraseña generada:</h2>
+                <!-- Caja con la contraseña y el botón Copiar -->
+                <div class="contraseña-caja" hidden>
+                    <p class="contraseña-resultado"></p>
+                    <button type="button" class="contraseña-copiar">Copiar</button>
+                </div>
+                <p class="contraseña-nota">Incluye mayúsculas, minúsculas, números y símbolos.</p>
+            </section>
 
-        <!-- Estación -->
-        <section>
-            <h2>Estación meteorológica</h2>
-        </section>
+            <!-- Links -->
+            <section class="links tarjeta">
+                <div class="panel-cabecera">
+                    <h2 class="panel-titulo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"></path></svg>Enlaces</h2>
+                    <a class="panel-abrir" href="./links.html" aria-label="Abrir el listado de enlaces">Abrir →</a>
+                </div>
+                <div class="links-controles">
+                    <label for="links-titulo" class="oculto-visual">Título del link</label>
+                    <input type="text" id="links-titulo" placeholder="Nombre de tu enlace" maxlength="50">
+                    <label for="links-url" class="oculto-visual">URL del link</label>
+                    <input type="url" id="links-url" placeholder="Pega aquí la URL">
+                    <button type="button" class="links-boton">Añadir</button>
+                </div>
+                <ul class="links-lista"></ul>
+            </section>
+        </div>
     </main>
 
     <!-- Pie de página, se completa desde js/main.js -->
-     <footer>
-     </footer>
+    <footer>
+    </footer>
 
-    <!-- Archivos JS de scripts -->
+        <!-- Archivos JS de scripts -->
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/fondo.js"></script>
+    <script type="module" src="./js/reloj.js"></script>
+    <script type="module" src="./js/password.js"></script>
+    <script type="module" src="./js/links.js"></script>
+    <script type="module" src="./js/tiempo.js"></script>
 </body>
 </html>

@@ -351,20 +351,45 @@ footer a:hover {
     color: var(--color-texto-suave);
 }
 
-/* Contraseña en una caja personalizada */
-.contraseña-resultado {
-    padding: 0.5rem 0.75rem;
-    font-family: monospace;
-    font-size: 1rem;
-    color: var(--color-principal);
+/* Caja de la contraseña con el botón Copiar dentro */
+.contraseña-caja {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.75rem;
     background-color: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(245, 239, 230, 0.1);
     border-radius: 6px;
 }
 
 /* Sin contraseña, la caja no se muestra */
-.contraseña-resultado:empty {
+.contraseña-caja[hidden] {
     display: none;
+}
+
+/* Contraseña: ocupa el hueco libre y baja de línea si es muy larga */
+.contraseña-resultado {
+    flex: 1;
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--color-principal);
+    overflow-wrap: anywhere;
+}
+
+/* Botón Copiar */
+.contraseña-copiar {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    background-color: rgba(245, 239, 230, 0.08);
+    border: var(--borde);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.contraseña-copiar:hover {
+    border-color: var(--color-principal);
 }
 
 /* Hover de los botones de contraseña y links */
@@ -399,9 +424,9 @@ footer a:hover {
     gap: 0.75rem;
 }
 
-/* Tarjeta del tiempo algo más ancha para que quepan 5 horas enteras */
+/* Tarjeta del tiempo más ancha para que quepan 7 horas enteras */
 .tiempo {
-    max-width: 33rem;
+    max-width: 44.5rem;
 }
 
 /* Formato de los controles de links y tiempo */
@@ -539,8 +564,16 @@ footer a:hover {
     font-weight: 700;
 }
 
+/* Datos del tiempo: nombre a la izquierda y valor a la derecha */
 .tiempo-dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
     color: var(--color-texto-suave);
+}
+
+.tiempo-dato strong {
+    color: var(--color-texto);
 }
 
 /* Previsión por horas: fila con scroll horizontal, separada por una línea */
@@ -566,4 +599,199 @@ footer a:hover {
     background-color: rgba(0, 0, 0, 0.35);
     border-radius: 6px;
     border: 1px solid rgba(245, 239, 230, 0.1);
+}
+
+/* Hora actual con el borde ámbar */
+.tiempo-hora-actual {
+    border-color: var(--color-principal);
+}
+
+/* Index: tarjetas en filas, en móvil una columna como en las páginas */
+.panel {
+    gap: 1.25rem;
+    padding: 2rem 1rem 3rem;
+}
+
+.panel-fila {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+/* En el index las tarjetas son más compactas */
+.panel .tarjeta {
+    max-width: 33rem;
+    padding: 1.25rem 1.5rem;
+}
+
+/* Cabecera de cada tarjeta: icono y nombre a la izquierda, "Abrir" a la derecha */
+.panel-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.panel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+}
+
+.panel-titulo svg {
+    color: var(--color-principal);
+}
+
+.panel-abrir {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+.panel-abrir:hover {
+    text-decoration: underline;
+}
+
+/* Reloj: hora y fecha en el centro del hueco libre, frase abajo */
+.panel .reloj-hora,
+.panel .reloj-frase {
+    margin-top: auto;
+}
+
+.panel .reloj-frase {
+    padding-top: 1rem;
+}
+
+/* Horas más bajas: menos margen, icono más pequeño y cajas que llenan la fila */
+.panel .tiempo-horas {
+    margin-top: 0;
+    padding-top: 0.75rem;
+}
+
+.panel .tiempo-hora {
+    flex: 1 0 4.5rem;
+    padding: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.panel .tiempo-hora img {
+    width: 2rem;
+}
+
+/* Contraseñas: label corto en texto normal y botón a lo ancho */
+.panel .contraseña-controles label {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.panel .contraseña-boton {
+    flex: 1;
+}
+
+/* En el index no hace falta el título "Contraseña generada:" */
+.panel .contraseña-titulo {
+    display: none;
+}
+
+.contraseña-nota {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+/* Enlaces: lista más baja y pegada al formulario */
+.panel .links-lista {
+    max-height: 7.5rem;
+    margin-top: 0;
+    padding-top: 1rem;
+}
+
+/* Pantallas grandes: dos columnas, izquierda 28rem y derecha el resto */
+@media (min-width: 70rem) {
+    /* Las dos filas en el centro del hueco entre la cabecera y el pie */
+    .panel {
+        min-height: calc(100vh - 7.5rem);
+        justify-content: center;
+        padding-bottom: 2rem;
+    }
+
+    .panel-fila {
+        flex-direction: row;
+        align-items: stretch;
+        max-width: 80rem;
+    }
+
+    .panel .tarjeta {
+        max-width: none;
+    }
+
+    .panel .reloj,
+    .panel .contraseña {
+        width: 28rem;
+        flex-shrink: 0;
+    }
+
+    .panel .tiempo,
+    .panel .links {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Siempre 7 horas enteras a la vista: ancho de la lista menos los 6 huecos, entre 7 */
+    .panel .tiempo-hora {
+        flex: 0 0 calc((100% - 6 * 0.75rem) / 7);
+    }
+
+        .panel .reloj-hora {
+        font-size: 5rem;
+    }
+
+    /* Tiempo: icono y temperatura a la izquierda, ciudad y estado a su derecha */
+    .panel .tiempo-principal {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+
+    .panel .tiempo-icono {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .panel .tiempo-temperatura {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+    .panel .tiempo-ciudad {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: end;
+    }
+
+    .panel .tiempo-estado {
+        grid-column: 3;
+        grid-row: 2;
+        align-self: start;
+    }
+
+    /* Enlaces: título, URL y botón en una fila */
+    .panel .links-controles {
+        flex-direction: row;
+    }
+
+    .panel .links-controles input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .panel #links-url {
+        flex: 1.6;
+    }
 }

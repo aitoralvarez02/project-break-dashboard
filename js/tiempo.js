@@ -21,6 +21,17 @@ function pintarDato(contenedor, clase, texto) {
     contenedor.appendChild(p);
 }
 
+// Función para crear una fila de datos con el nombre y el valor en negrita
+function pintarFila(contenedor, nombre, valor) {
+    const p = document.createElement("p");
+    p.classList.add("tiempo-dato");
+    const strong = document.createElement("strong");
+    strong.textContent = valor;
+    p.textContent = nombre;
+    p.appendChild(strong);
+    contenedor.appendChild(p);
+}
+
 // Función para pintar la ciudad, el icono y los datos del tiempo actual
 function pintarActual(datos){
     const lugar = datos.location;
@@ -47,9 +58,9 @@ function pintarActual(datos){
 
     // Pintamos todos los datos
     pintarDato(principal, "tiempo-temperatura", actual.temp_c + " °C");
-    pintarDato(datosDerecha, "tiempo-dato", "Precipitaciones: " + actual.precip_mm + " mm");
-    pintarDato(datosDerecha, "tiempo-dato", "Humedad: " + actual.humidity + " %");
-    pintarDato(datosDerecha, "tiempo-dato", "Viento: " + actual.wind_kph + " km/h");
+    pintarFila(datosDerecha, "Precipitaciones", actual.precip_mm + " mm");
+    pintarFila(datosDerecha, "Humedad", actual.humidity + " %");
+    pintarFila(datosDerecha, "Viento", actual.wind_kph + " km/h");
 
     tiempoActual.appendChild(principal);
     tiempoActual.appendChild(datosDerecha);
@@ -58,13 +69,21 @@ function pintarActual(datos){
 // Función para pintar la hora, el icono y la temperatura de cada hora del día actual
 function pintarHoras(datos) {
     const horas = datos.forecast.forecastday[0].hour;
-    horas.forEach(hora => {
+    // Hora actual de la ciudad ("2026-12-13 21:05" -> 21)
+    const horaActual = Number(datos.location.localtime.split(" ")[1].split(":")[0]);
+    horas.forEach((hora, indice) => {
         const li = document.createElement("li");
         li.classList.add("tiempo-hora");
 
         // Pasar de "2026-12-13 00:00" a "00:00"
         const textoHora = document.createElement("p");
         textoHora.textContent = hora.time.split(" ")[1];
+
+        // La hora actual se llama "Ahora" y lleva el borde ámbar
+        if (indice === horaActual) {
+            textoHora.textContent = "Ahora";
+            li.classList.add("tiempo-hora-actual");
+        }
 
         const icono = document.createElement("img");
         icono.src = "https:" + hora.condition.icon;
@@ -78,6 +97,10 @@ function pintarHoras(datos) {
         li.appendChild(temperatura);
         tiempoHoras.appendChild(li);
     });
+
+    // La fila empieza en "Ahora" (las horas anteriores quedan a la izquierda, con scroll)
+    const ahora = document.querySelector(".tiempo-hora-actual");
+    tiempoHoras.scrollLeft = ahora.offsetLeft - tiempoHoras.offsetLeft;
 }
 
 // Función para pedir el tiempo a WeatherAPI con la clave guardada
