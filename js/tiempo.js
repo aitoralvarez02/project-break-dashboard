@@ -109,6 +109,12 @@ async function pedirTiempo() {
     try {
         const response = await fetch(url);
         if (!response.ok) {
+            // Clave incorrecta (401) o desactivada (403): la borramos y volvemos a mostrar el formulario
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem("claveTiempo");
+                tiempoClave.value = "";
+                tiempoControles.hidden = false;
+            }
             throw new Error("Error al pedir el tiempo: " + response.status);
         }
         const datos = await response.json();
@@ -116,6 +122,7 @@ async function pedirTiempo() {
         pintarHoras(datos);
     } catch(error) {
         console.error(error);
+        alert("No se ha podido cargar el tiempo. Revisa tu clave de WeatherAPI o tu conexión.");
     }
 }
 

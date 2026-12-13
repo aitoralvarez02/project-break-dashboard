@@ -795,3 +795,27 @@ footer a:hover {
         flex: 1.6;
     }
 }
+
+/* Pantallas bajas (portátiles): todo un poco más pequeño para que quepa en alto */
+@media (min-width: 70rem) and (max-height: 50rem) {
+    html {
+        font-size: 87.5%;
+    }
+}
+
+/* Pantallas muy bajas (portátil con escalado): más pequeño todavía y menos hueco arriba y abajo */
+@media (min-width: 70rem) and (max-height: 40rem) {
+    html {
+        font-size: 75%;
+    }
+
+    main {
+        padding-top: 2rem;
+        padding-bottom: 1rem;
+    }
+
+    .panel {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+}
