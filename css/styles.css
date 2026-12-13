@@ -12,6 +12,8 @@
     --fuente-principal: "Roboto", sans-serif;
     --tamaño-hora: 4rem;
     --radio: 16px;
+    --franja: rgba(15, 14, 12, 0.78);
+    --borde: 1px solid rgba(245, 239, 230, 0.12);
 }
 
 body {
@@ -32,6 +34,113 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-color: var(--color-fondo);
+
+    /* Hueco para que la cabecera y el footer fijos no tapen el contenido */
+    padding-top: 4.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Cabecera fija arriba: franja con el menú */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 4.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--franja);
+    backdrop-filter: blur(14px);
+    border-bottom: var(--borde);
+}
+
+/* Botón del menú hamburguesa */
+.menu-boton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-texto);
+    background: none;
+    border: var(--borde);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Menú en móvil: a todo el ancho, debajo del botón */
+nav {
+    width: 100%;
+}
+
+/* Oculto hasta pulsar el botón, en columna */
+.menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+}
+
+.menu.abierto {
+    display: flex;
+}
+
+/* Botones del menú: icono y texto en pastilla */
+.menu-enlace {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    color: var(--color-texto-suave);
+    border-radius: 999px;
+}
+
+.menu-enlace:hover {
+    color: var(--color-texto);
+}
+
+/* Página activa con el degradado */
+.menu-enlace.activo {
+    color: var(--color-fondo);
+    font-weight: 700;
+    background: var(--degradado);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+/* Al pasar el ratón por la página activa: sube un poco y brilla en ámbar */
+.menu-enlace.activo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 16px rgba(245, 158, 11, 0.35);
+}
+
+/* Pantallas medianas y grandes: menú en fila y centrado, sin botón */
+@media (min-width: 38rem) {
+    header {
+        justify-content: center;
+    }
+
+    .menu-boton {
+        display: none;
+    }
+
+    nav {
+        width: auto;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        padding: 0.25rem;
+        background-color: rgba(245, 239, 230, 0.05);
+        border: var(--borde);
+        border-radius: 999px;
+    }
 }
 
 /* Contenido principal en columna y centrado */
@@ -39,8 +148,72 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
-    padding: 3rem 1rem;
+    gap: 2.5em;
+    padding: 10vh 1rem 3rem;
+}
+
+/* Título de cada página: cápsula con degradado e icono delante */
+h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.4rem;
+    font-size: 1.25rem;
+    color: var(--color-fondo);
+    background: var(--degradado);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+/* Al pasar el ratón: sube un poco y brilla en ámbar (como las tarjetas) */
+h1:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 158, 11, 0.35);
+}
+
+/* Pantallas medianas y grandes: título más grande */
+@media (min-width: 38rem) {
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Pie fijo abajo: franja de cristal con el nombre y enlace al repositorio */
+footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-texto-suave);
+    background-color: var(--franja);
+    backdrop-filter: blur(14px);
+    border-top: var(--borde);
+    gap: 0.5rem;
+}
+
+/* Enlace al repositorio: icono de GitHub y nombre en blanco con subrayado suave */
+footer a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-texto);
+    text-decoration: underline;
+    text-decoration-color: rgba(245, 239, 230, 0.4);
+    text-underline-offset: 3px;
+}
+
+/* Al pasar el ratón: icono, texto y línea en ámbar */
+footer a:hover {
+    color: var(--color-principal);
+    text-decoration-color: var(--color-principal);
 }
 
 /* Tarjeta utilizada en todos los widgets */
