@@ -26,7 +26,7 @@ function obtenerFrase(horas, minutos){
     }
 }
 
-// Foto y actualización de la fecha, hora y frase
+// Actualiza la hora, la fecha y la frase
 function actualizarReloj(){
     const ahora = new Date();
     const horas = ahora.getHours();

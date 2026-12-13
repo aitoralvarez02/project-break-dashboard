@@ -1,5 +1,5 @@
 // Importar las plantillas comunes y pintar la cabecera y el pie de página
-import {headerTemplate, footerTemplate} from './templates/template.js';
+import {headerTemplate, footerTemplate} from './template.js';
 
 const header = document.querySelector('header');
 header.innerHTML = headerTemplate;

@@ -3,15 +3,13 @@
 
 /* Definición de variables globales */
 :root {
-    --color-fondo: #0f0e0c; 
-    --color-texto: #f5efe6; 
-    --color-texto-suave: #a39e93; 
-    --color-principal: #f59e0b; 
+    --color-fondo: #0f0e0c;
+    --color-texto: #f5efe6;
+    --color-texto-suave: #a39e93;
+    --color-principal: #f59e0b;
     --color-secundario: #ea580c;
     --degradado: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
     --fuente-principal: "Roboto", sans-serif;
-    --tamaño-hora: 4rem;
-    --radio: 16px;
     --franja: rgba(15, 14, 12, 0.78);
     --borde: 1px solid rgba(245, 239, 230, 0.12);
 }
@@ -25,7 +23,7 @@ body {
 
     /* Degradado en círculo que sale del centro */
     background: radial-gradient(circle at center, #2a1f14, var(--color-fondo));
-    
+
     /* El fondo queda pegado a la ventana (al hacer scroll, el contenido se mueve pero el fondo no) */
     background-attachment: fixed;
 
@@ -34,6 +32,9 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-color: var(--color-fondo);
+
+    /* Fundido suave al cambiar la imagen de fondo */
+    transition: background-image 1s ease;
 
     /* Hueco para que la cabecera y el footer fijos no tapen el contenido */
     padding-top: 4.5rem;
@@ -119,30 +120,6 @@ nav {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 16px rgba(245, 158, 11, 0.35);
 }
 
-/* Pantallas medianas y grandes: menú en fila y centrado, sin botón */
-@media (min-width: 38rem) {
-    header {
-        justify-content: center;
-    }
-
-    .menu-boton {
-        display: none;
-    }
-
-    nav {
-        width: auto;
-    }
-
-    .menu {
-        display: flex;
-        flex-direction: row;
-        padding: 0.25rem;
-        background-color: rgba(245, 239, 230, 0.05);
-        border: var(--borde);
-        border-radius: 999px;
-    }
-}
-
 /* Contenido principal en columna y centrado */
 main {
     display: flex;
@@ -172,8 +149,29 @@ h1:hover {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 158, 11, 0.35);
 }
 
-/* Pantallas medianas y grandes: título más grande */
+/* Pantallas medianas y grandes: menú en fila y centrado, sin botón, y título más grande */
 @media (min-width: 38rem) {
+    header {
+        justify-content: center;
+    }
+
+    .menu-boton {
+        display: none;
+    }
+
+    nav {
+        width: auto;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        padding: 0.25rem;
+        background-color: rgba(245, 239, 230, 0.05);
+        border: var(--borde);
+        border-radius: 999px;
+    }
+
     h1 {
         font-size: 1.5rem;
     }
@@ -223,18 +221,17 @@ footer a:hover {
     padding: 2rem;
     background-color: rgba(26, 24, 20, 0.55);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(245, 239, 230, 0.1);
-    border-radius: var(--radio);
+    border: var(--borde);
+    border-radius: 16px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 
-    /* Efecto al entrar y salir en cualquier tarjeta */
     transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s, background-color 0.4s;
     position: relative;
     overflow: hidden;
 }
 
 /* Efecto al entrar y salir en cualquier tarjeta */
-.tarjeta:hover, .tarjeta:focus-within {
+.tarjeta:hover {
     transform: translateY(-4px);
     border-color: rgba(245, 158, 11, 0.4);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.15);
@@ -254,7 +251,7 @@ footer a:hover {
     transition: transform 0.4s;
 }
 
-.tarjeta:hover::before, .tarjeta:focus-within::before {
+.tarjeta:hover::before {
     transform: scaleX(1);
 }
 
@@ -269,7 +266,7 @@ footer a:hover {
 
 .reloj-hora {
     /* Tamaño y forma, la última propiedad hace que todas las cifras midan lo mismo */
-    font-size: var(--tamaño-hora);
+    font-size: 4rem;
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -291,7 +288,7 @@ footer a:hover {
     width: 100%;
     margin-top: 1rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    border-top: var(--borde);
     font-style: italic;
     font-size: 1.1rem;
 }
@@ -314,7 +311,6 @@ footer a:hover {
 /* Label en su propia fila, input y botón debajo */
 .contraseña-controles label {
     width: 100%;
-    font-size: 1rem;
     font-weight: 700;
     color: var(--color-texto-suave);
 }
@@ -345,7 +341,7 @@ footer a:hover {
 .contraseña-titulo {
     margin-top: 1rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    border-top: var(--borde);
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-texto-suave);
@@ -358,7 +354,7 @@ footer a:hover {
     gap: 0.75rem;
     padding: 0.4rem 0.4rem 0.4rem 0.75rem;
     background-color: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(245, 239, 230, 0.1);
+    border: var(--borde);
     border-radius: 6px;
 }
 
@@ -371,7 +367,6 @@ footer a:hover {
 .contraseña-resultado {
     flex: 1;
     font-family: monospace;
-    font-size: 1rem;
     color: var(--color-principal);
     overflow-wrap: anywhere;
 }
@@ -392,7 +387,13 @@ footer a:hover {
     border-color: var(--color-principal);
 }
 
-/* Hover de los botones de contraseña y links */
+/* Nota bajo la contraseña */
+.contraseña-nota {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+/* Hover de los botones de contraseña, links y tiempo */
 .contraseña-boton:hover, .links-boton:hover, .tiempo-boton:hover {
     opacity: 0.85;
 }
@@ -407,7 +408,7 @@ footer a:hover {
     outline: none;
 }
 
-/* Oculta labels del formulario de links (el lector de pantalla los sigue leyendo) */
+/* Oculta elementos a la vista (el lector de pantalla los sigue leyendo) */
 .oculto-visual {
     position: absolute;
     width: 1px;
@@ -458,10 +459,10 @@ footer a:hover {
     gap: 0.75rem;
     margin-top: 1rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    border-top: var(--borde);
 
-    /* Altura máxima de la caja y barra de scroll */
-    max-height: 20rem;
+    /* Altura máxima de la caja y barra de scroll: lo que queda de pantalla (90vh menos unos 29rem de cabecera, título, formulario y pie), entre 8rem y 20rem */
+    max-height: clamp(8rem, calc(90vh - 29rem), 20rem);
     overflow-y: auto;
     padding-right: 0.75rem;
     scrollbar-color: var(--color-principal) transparent;
@@ -476,7 +477,7 @@ footer a:hover {
 .links-elemento {
     position: relative;
     background-color: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(245, 239, 230, 0.1);
+    border: var(--borde);
     border-radius: 6px;
 }
 
@@ -542,7 +543,7 @@ footer a:hover {
     flex-direction: column;
     justify-content: center;
     padding-left: 1.5rem;
-    border-left: 1px solid rgba(245, 239, 230, 0.1);
+    border-left: var(--borde);
 }
 
 /* Ciudad, estado y datos a todo el ancho */
@@ -583,7 +584,7 @@ footer a:hover {
     margin-top: 1rem;
     padding-top: 1.25rem;
     padding-bottom: 0.5rem;
-    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    border-top: var(--borde);
     overflow-x: auto;
     scrollbar-color: var(--color-principal) transparent;
 }
@@ -598,7 +599,7 @@ footer a:hover {
     font-size: 0.9rem;
     background-color: rgba(0, 0, 0, 0.35);
     border-radius: 6px;
-    border: 1px solid rgba(245, 239, 230, 0.1);
+    border: var(--borde);
 }
 
 /* Hora actual con el borde ámbar */
@@ -699,11 +700,6 @@ footer a:hover {
     display: none;
 }
 
-.contraseña-nota {
-    font-size: 0.8rem;
-    color: var(--color-texto-suave);
-}
-
 /* Enlaces: lista más baja y pegada al formulario */
 .panel .links-lista {
     max-height: 7.5rem;
@@ -747,7 +743,7 @@ footer a:hover {
         flex: 0 0 calc((100% - 6 * 0.75rem) / 7);
     }
 
-        .panel .reloj-hora {
+    .panel .reloj-hora {
         font-size: 5rem;
     }
 

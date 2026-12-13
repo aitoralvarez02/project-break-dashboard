@@ -41,14 +41,8 @@ function generarContraseña(longitud) {
 // Validar y mostrar la contraseña
 function mostrarContraseña(){
     const longitud = Number(contraseñaLongitud.value);
-    if (!Number.isInteger(longitud)){
-        alert("La longitud de la contraseña debe ser un número entero");
-        contraseñaResultado.textContent = "";
-        contraseñaTitulo.hidden = true;
-        contraseñaCaja.hidden = true;
-        contraseñaLongitud.value = 15;
-    } else if (longitud < 12 || longitud > 50){
-        alert("La longitud de la contraseña debe estar entre 12 y 50 caracteres");
+    if (!Number.isInteger(longitud) || longitud < 12 || longitud > 50){
+        alert("La longitud de la contraseña debe ser un número entero entre 12 y 50");
         contraseñaResultado.textContent = "";
         contraseñaTitulo.hidden = true;
         contraseñaCaja.hidden = true;

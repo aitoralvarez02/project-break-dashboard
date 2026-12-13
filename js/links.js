@@ -33,8 +33,11 @@ function eliminarLink(li, titulo, url) {
     li.remove();
     const links = leerLinks();
     const posicion = links.findIndex(link => link.titulo === titulo && link.url === url);
-    links.splice(posicion, 1);
-    guardarLinks(links);
+    // Solo se borra si el link sigue guardado (puede haberse borrado ya en otra pestaña)
+    if (posicion !== -1) {
+        links.splice(posicion, 1);
+        guardarLinks(links);
+    }
 }
 
 // Función que pinta el link
