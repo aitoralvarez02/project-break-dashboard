@@ -20,9 +20,17 @@
     <!-- Contenido principal de la estación meteorológica -->
     <main>
         <h1>Estación meteorológica</h1>
-
-        <section>
-
+        <!-- Clave de WeatherAPI y tiempo de la ciudad -->
+        <section class="tiempo tarjeta">
+            <!-- Formulario de la API Key (se oculta si ya hay una guardada) -->
+            <div class="tiempo-controles">
+                <label for="tiempo-clave" class="oculto-visual">Introduce tu API Key</label>
+                <input type="password" id="tiempo-clave" placeholder="Introduce tu clave de WeatherAPI">
+                <button type="button" class="tiempo-boton">Guardar clave</button>
+            </div>
+            <!-- Tiempo actual y previsión por horas desde js/tiempo.js -->
+            <div class="tiempo-actual"></div>
+            <ul class="tiempo-horas"></ul>
         </section>
     </main>
 
@@ -33,5 +41,6 @@
     <!-- Archivos JS de scripts -->
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/fondo.js"></script>
+    <script type="module" src="./js/tiempo.js"></script>
 </body>
 </html>

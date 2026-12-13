@@ -147,7 +147,7 @@ main {
 }
 
 /* Formato del input */
-.contraseña-controles input, .links-controles input {
+.contraseña-controles input, .links-controles input, .tiempo-controles input {
     width: 5rem;
     padding: 0.5rem;
     color: var(--color-texto);
@@ -158,7 +158,7 @@ main {
 }
 
 /* Formato del botón */
-.contraseña-boton, .links-boton {
+.contraseña-boton, .links-boton, .tiempo-boton {
     padding: 0.5rem 1rem;
     color: var(--color-fondo);
     font-weight: 700;
@@ -195,17 +195,17 @@ main {
 }
 
 /* Hover de los botones de contraseña y links */
-.contraseña-boton:hover, .links-boton:hover {
+.contraseña-boton:hover, .links-boton:hover, .tiempo-boton:hover {
     opacity: 0.85;
 }
 
 /* Incorporamos hover al input */
-.contraseña-controles input:hover, .links-controles input:hover {
+.contraseña-controles input:hover, .links-controles input:hover, .tiempo-controles input:hover {
     border-color: var(--color-principal);
 }
 
 /* Eliminamos contorno del input cuando está activo, solo mantiene el borde ámbar del hover */
-.contraseña-controles input:focus, .links-controles input:focus {
+.contraseña-controles input:focus, .links-controles input:focus, .tiempo-controles input:focus {
     outline: none;
 }
 
@@ -219,27 +219,37 @@ main {
     white-space: nowrap;
 }
 
-/* Formato del bloque de links */
-.links {
+/* Formato del bloque de links y tiempo */
+.links, .tiempo {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
 
-/* Formato de los controles de links */
-.links-controles {
+/* Tarjeta del tiempo algo más ancha para que quepan 5 horas enteras */
+.tiempo {
+    max-width: 33rem;
+}
+
+/* Formato de los controles de links y tiempo */
+.links-controles, .tiempo-controles {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
 
-/* Inputs de links a todo el ancho */
-.links-controles input {
+/* Con clave guardada, el formulario se oculta */
+.tiempo-controles[hidden] {
+    display: none;
+}
+
+/* Inputs de links y tiempo a todo el ancho */
+.links-controles input, .tiempo-controles input {
     width: 100%;
 }
 
 /* Color del texto de ejemplo */
-.links-controles input::placeholder {
+.links-controles input::placeholder, .tiempo-controles input::placeholder {
     color: var(--color-texto-suave);
 }
 
@@ -259,8 +269,8 @@ main {
     scrollbar-color: var(--color-principal) transparent;
 }
 
-/* Sin links, la lista y su línea no se muestran */
-.links-lista:empty {
+/* Vacíos, no se muestran: lista de links y huecos del tiempo (así no suman gap) */
+.links-lista:empty, .tiempo-actual:empty, .tiempo-horas:empty {
     display: none;
 }
 
@@ -273,7 +283,7 @@ main {
 }
 
 /* Borde ámbar al pasar el ratón por la caja */
-.links-elemento:hover {
+.links-elemento:hover, .tiempo-hora:hover {
     border-color: var(--color-principal);
 }
 
@@ -310,4 +320,77 @@ main {
     color: white;
     background-color: #e5484d;
     border-color: #e5484d;
+}
+
+/* Tiempo actual: parte principal a la izquierda y datos a la derecha */
+.tiempo-actual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* Parte principal: icono y temperatura en fila, el resto en su propia línea */
+.tiempo-principal {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+    align-items: center;
+    gap: 0.25rem 1rem;
+}
+
+/* Datos separados por una línea vertical */
+.tiempo-datos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(245, 239, 230, 0.1);
+}
+
+/* Ciudad, estado y datos a todo el ancho */
+.tiempo-ciudad, .tiempo-estado, .tiempo-dato {
+    width: 100%;
+}
+
+.tiempo-ciudad {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.tiempo-estado {
+    color: var(--color-principal);
+}
+
+.tiempo-temperatura {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.tiempo-dato {
+    color: var(--color-texto-suave);
+}
+
+/* Previsión por horas: fila con scroll horizontal, separada por una línea */
+.tiempo-horas {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(245, 239, 230, 0.1);
+    overflow-x: auto;
+    scrollbar-color: var(--color-principal) transparent;
+}
+
+/* Cada hora: hora, icono y temperatura en columna, sin encogerse */
+.tiempo-hora {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+    border: 1px solid rgba(245, 239, 230, 0.1);
 }
